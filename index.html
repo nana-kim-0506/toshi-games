@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Toshi's Games</title>
+<meta name="description" content="Games made by Toshi. Play them on a phone or a laptop.">
+<meta name="theme-color" content="#fff8ec">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<style>
+  :root{
+    --bg:#fff8ec; --ink:#1d1d1f; --ink-dim:#5b5b66; --card-line:#1d1d1f;
+    --font-display:"Luckiest Guy",system-ui,sans-serif;
+    --font-ui:"Space Grotesk",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:var(--bg);color:var(--ink);font-family:var(--font-ui);
+    min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;
+    padding:max(20px,env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) max(20px,env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px));
+  }
+  header{text-align:center;margin:28px auto 30px;max-width:640px}
+  h1{font-family:var(--font-display);font-weight:400;letter-spacing:1px;margin:0;
+     font-size:clamp(40px,11vw,72px);line-height:1;text-wrap:balance}
+  h1 .a{color:#ff6b3d} h1 .b{color:#2bb673} h1 .c{color:#3d8bff} h1 .d{color:#ffb800}
+  .tagline{margin:12px 0 0;color:var(--ink-dim);font-size:clamp(15px,3.8vw,18px)}
+  main{flex:1;width:100%;max-width:1080px;margin:0 auto}
+  .grid{list-style:none;margin:0;padding:0;display:grid;gap:22px;
+        grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
+  .tile{display:flex;flex-direction:column;height:100%;text-decoration:none;color:inherit;
+        background:#fff;border:3px solid var(--card-line);border-radius:20px;overflow:hidden;
+        box-shadow:6px 6px 0 var(--card-line);transition:transform .12s ease,box-shadow .12s ease}
+  a.tile:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--card-line)}
+  a.tile:active{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--card-line)}
+  a.tile:focus-visible{outline:4px solid #3d8bff;outline-offset:4px}
+  .art{aspect-ratio:4/3;display:block;border-bottom:3px solid var(--card-line)}
+  .art svg{display:block;width:100%;height:100%}
+  .info{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px}
+  .title{font-family:var(--font-display);font-weight:400;font-size:24px;letter-spacing:.5px;line-height:1.1}
+  .blurb{color:var(--ink-dim);font-size:14px;line-height:1.4}
+  .soon{border-style:dashed;box-shadow:none;background:transparent;justify-content:center;align-items:center;
+        min-height:220px;text-align:center;color:var(--ink-dim);padding:20px}
+  .soon .title{color:var(--ink-dim)}
+  footer{text-align:center;color:var(--ink-dim);font-size:13px;margin:40px 0 6px}
+  @media (prefers-reduced-motion:reduce){ .tile{transition:none} }
+</style>
+</head>
+<body>
+<header>
+  <h1><span class="a">Toshi's</span> <span class="b">G</span><span class="c">a</span><span class="d">m</span><span class="a">e</span><span class="b">s</span></h1>
+  <p class="tagline">Games I made. Tap one to play on your phone or laptop.</p>
+</header>
+
+<main>
+  <ul class="grid" id="games"></ul>
+</main>
+
+<footer>Made by Toshi</footer>
+
+<script>
+/* To add a game: put it in games/<folder>/index.html, then add one entry below.
+   "art" is a small SVG picture for the tile (or leave it out to get a plain colored tile). */
+const GAMES = [
+  {
+    title: "Dino River Duck Hunt",
+    href: "games/dino-river-duck-hunt/",
+    blurb: "Ride your dino down the river and blast the rubber ducks.",
+    color: "#1b6f8c",
+    art: `<svg viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A dino on a river with rubber ducks">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffdf97"/><stop offset=".35" stop-color="#ffb674"/><stop offset=".6" stop-color="#79d2e3"/><stop offset="1" stop-color="#0c4a63"/></linearGradient>
+      </defs>
+      <rect width="240" height="180" fill="url(#sky)"/>
+      <circle cx="190" cy="38" r="22" fill="#ffd23f" opacity=".9"/>
+      <rect x="0" y="0" width="16" height="180" fill="#3a5a2b"/><rect x="224" y="0" width="16" height="180" fill="#3a5a2b"/>
+      <g fill="none" stroke="#bfeaf2" stroke-width="3" stroke-linecap="round" opacity=".55">
+        <path d="M30 118q12-6 24 0t24 0"/><path d="M130 150q12-6 24 0t24 0"/><path d="M150 100q10-5 20 0t20 0"/>
+      </g>
+      <g transform="translate(44 52)"><ellipse cx="25" cy="31" rx="18" ry="12.5" fill="#ffd23f" stroke="#e0a81f" stroke-width="1.5"/><circle cx="40" cy="16" r="9" fill="#ffd23f" stroke="#e0a81f" stroke-width="1.5"/><path d="M48 15l8 3-8 3z" fill="#ff9f1c"/><circle cx="42" cy="14" r="1.6" fill="#15303a"/></g>
+      <g transform="translate(150 66) scale(.8)"><ellipse cx="25" cy="31" rx="18" ry="12.5" fill="#ffe27a"/><circle cx="40" cy="16" r="9" fill="#ffe27a"/><path d="M48 15l8 3-8 3z" fill="#ff9f1c"/><circle cx="42" cy="14" r="1.6" fill="#15303a"/></g>
+      <g transform="translate(96 108)">
+        <ellipse cx="24" cy="44" rx="34" ry="9" fill="#0c4a63" opacity=".5"/>
+        <path d="M2 40c4-18 18-26 34-24 10 1 16-6 18-14 6 2 8 10 4 18-3 7-10 10-10 10 6 4 8 10 4 12-14 4-36 6-50-2z" fill="#5fd16a" stroke="#2f8f3d" stroke-width="2"/>
+        <circle cx="50" cy="8" r="2.2" fill="#15303a"/>
+      </g>
+    </svg>`
+  },
+];
+
+const grid = document.getElementById("games");
+for (const g of GAMES) {
+  const li = document.createElement("li");
+  const a = document.createElement("a");
+  a.className = "tile"; a.href = g.href;
+  const art = document.createElement("span");
+  art.className = "art"; art.style.background = g.color || "#ffd23f";
+  if (g.art) art.innerHTML = g.art;
+  const info = document.createElement("span"); info.className = "info";
+  const t = document.createElement("span"); t.className = "title"; t.textContent = g.title;
+  const b = document.createElement("span"); b.className = "blurb"; b.textContent = g.blurb || "";
+  info.append(t, b); a.append(art, info); li.append(a); grid.append(li);
+}
+const soon = document.createElement("li");
+soon.innerHTML = '<div class="tile soon"><span class="title">More games coming soon</span></div>';
+grid.append(soon);
+</script>
+</body>
+</html>
