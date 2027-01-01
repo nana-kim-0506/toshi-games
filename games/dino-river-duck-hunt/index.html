@@ -585,6 +585,7 @@
     epic:     {shop:7,   game:2,    color:'#c78bff', label:'Epic'},
     legendary:{shop:0.7, game:0.5,  color:'#ffd23f', label:'Legendary'},
     mythic:   {shop:0.3, game:0.1,  color:'#ff4d6d', label:'Mythic'},
+    secret:   {shop:0.001, game:0.001, color:'#19f7ff', label:'Secret'},   // 0.001%: almost never
   };
   // The arsenal. cooldown is in frames (~60fps → seconds×60): 3≈0.05s, 18≈0.3s, 42≈0.7s.
   // fan = spread cone in radians (0 = dead straight). Only guns where a spread makes sense get one.
@@ -621,14 +622,30 @@
     {name:'Scattershot',  rarity:'rare',      speed:10,  power:1, cooldown:14, shots:3, fan:0.45, bulletR:4, color:'#ffd27f', shape:'pellet', gun:'flak'},
     {name:'Ballista',     rarity:'epic',      speed:18,  power:6, cooldown:20, shots:1, fan:0,    bulletR:6, color:'#d9a24a', shape:'lance',  gun:'musket', pierce:6, splash:34},
     {name:'Double Barrel',rarity:'epic',      speed:13,  power:7, cooldown:60, shots:3, fan:0.5,  bulletR:7, color:'#c89050', shape:'shell',  gun:'shotgun', splash:48},
-    {name:'Ricochet',     rarity:'legendary', speed:11,  power:3, cooldown:20, shots:2, fan:1.5,  bulletR:5, color:'#ff5dca', shape:'ball',   gun:'storm', bounce:2},
-    {name:'Rubber Reaper',rarity:'legendary', speed:15,  power:2, cooldown:18, shots:3, fan:0.3,  bulletR:6, color:'#ffd23f', shape:'reaper', gun:'reaper', pierce:2, splash:40, bounce:1, wavy:true},
-    {name:'Celestial Volley',rarity:'mythic', speed:14,  power:3, cooldown:28, shots:1, fan:0,    bulletR:6, color:'#ff4d6d', shape:'reaper', gun:'reaper', pierce:2, splash:38, homing:true},
+    {name:'Ricochet',     rarity:'legendary', speed:11,  power:3, cooldown:17, shots:4, fan:1.5,  bulletR:5, color:'#ff5dca', shape:'ball',   gun:'storm', bounce:2},
+    {name:'Rubber Reaper',rarity:'legendary', speed:15,  power:2, cooldown:15, shots:4, fan:0.4,  bulletR:6, color:'#ffd23f', shape:'reaper', gun:'reaper', pierce:2, splash:40, bounce:1, wavy:true},
+    {name:'Celestial Volley',rarity:'mythic', speed:14,  power:3, cooldown:24, shots:3, fan:0.35,  bulletR:6, color:'#ff4d6d', shape:'reaper', gun:'reaper', pierce:2, splash:38, homing:true},
     {name:'Hornet Nest',  rarity:'rare',      speed:12,  power:2, cooldown:13, shots:3, fan:0.36, bulletR:4, color:'#ffe066', shape:'pellet', gun:'smg',    pierce:1},
     {name:'Thunderclap',  rarity:'epic',      speed:16,  power:5, cooldown:14, shots:1, fan:0,    bulletR:6, color:'#9fe0ff', shape:'star',   gun:'storm',  pierce:3, splash:40},
-    {name:"Dragon's Breath",rarity:'legendary',speed:11, power:4, cooldown:15, shots:5, fan:0.7,  bulletR:6, color:'#ff7b3a', shape:'plasma', gun:'launcher',splash:54, pierce:1},
-    {name:'Black Hole',   rarity:'mythic',    speed:9,   power:5, cooldown:34, shots:1, fan:0,    bulletR:9, color:'#b06bff', shape:'plasma', gun:'cannon', pierce:3, splash:120, homing:true},
+    {name:"Dragon's Breath",rarity:'legendary',speed:11, power:4, cooldown:13, shots:5, fan:0.7,  bulletR:6, color:'#ff7b3a', shape:'plasma', gun:'launcher',splash:81, pierce:1},
+    {name:'Black Hole',   rarity:'mythic',    speed:9,   power:8, cooldown:28, shots:2, fan:0.3,  bulletR:9, color:'#b06bff', shape:'plasma', gun:'cannon', pierce:3, splash:120, homing:true},
     {name:'★ ADMIN GUN',  rarity:'legendary', speed:20,  power:1e12,cooldown:1, shots:9, fan:0.6,  bulletR:8, color:'#ffffff', shape:'star',   gun:'reaper', pierce:999, splash:260, bounce:5, admin:true},
+    // ---- added Jan 1 2027 (kept at the end so old saves still point at the right guns) ----
+    {name:'Boss Killer',  rarity:'mythic',    speed:19,  power:1, cooldown:3,  shots:1, fan:0,    bulletR:3, color:'#ff4d6d', shape:'pellet', gun:'reaper',
+      desc:'middle: super fast pwr 1 · sides: big curving pwr 4',
+      parts:[
+        {speed:19, power:1, cooldown:3,  shots:1, fan:0,   bulletR:3, color:'#ffd0d8', shape:'pellet'},
+        {speed:12, power:4, cooldown:20, shots:2, fan:0.7, bulletR:9, color:'#ff4d6d', shape:'reaper', wavy:true, bounce:1, pierce:1},
+      ]},
+    {name:'Omega Rift',   rarity:'secret',    speed:9,   power:8, cooldown:28, shots:1, fan:0,    bulletR:9, color:'#19f7ff', shape:'plasma', gun:'cannon',
+      desc:'left: black hole pwr 8 · right: 5 bouncing fireballs pwr 3 · middle: long beam',
+      parts:[
+        {speed:9,  power:8, cooldown:28, shots:1, fan:0,   bulletR:9, color:'#b06bff', shape:'plasma', homing:true, pierce:3, splash:120, offX:-16, aim:-0.12},
+        {speed:12, power:3, cooldown:8,  shots:5, fan:0.7, bulletR:6, color:'#ff7b3a', shape:'plasma', splash:54, pierce:1, bounce:3, offX:16, aim:0.12},
+        {speed:0,  power:6, cooldown:80, shots:1, fan:0,   bulletR:5, color:'#19f7ff', shape:'beam', beam:true, beamTime:520, beamW:14},
+      ]},
+    {name:'Flame Trident',rarity:'legendary', speed:12,  power:1, cooldown:16, shots:3, fan:0,    bulletR:6, color:'#ff5a1f', shape:'plasma', gun:'launcher', burn:true, sideKick:true,
+      desc:'3 fireballs · sides fan out then fly straight · burn 3–6'},
   ];
   // (fresh account: you own only the Pea Shooter at first — no unlock-all override; every gun still exists in the game)
 
@@ -665,6 +682,7 @@
     {name:'Black Out',    rarity:'legendary', kind:'aoe',      dmg:16, bossDmg:28, cd:24000,   color:'#b06bff'},   // screen-clearing blast
     {name:'Overdrive',    rarity:'epic',      kind:'rapid',    dur:7000, cd:15000,             color:'#ff7b3a'},   // fire way faster
     {name:'Thunder Dome', rarity:'rare',      kind:'lightning',count:6, dmg:4, cd:12000,        color:'#ffe24a'},   // zap up to 6 ducks
+    {name:'Starweaver',   rarity:'secret',    kind:'starweave',dmg:12, bossDmg:30, cd:26000,    color:'#19f7ff'},   // freezes time, threads every duck into a constellation, then stars fall on them
   ];
   if(profile==='owner'){                 // 👑 my account: everything unlocked + fully funded
     owned=WEAPONS.map((_,i)=>i);
@@ -921,7 +939,7 @@
   function pick3(){
     const set=[];let guard=0;
     while(set.length<3 && guard++<200){ const i=rollDraftWeapon(); if(set.indexOf(i)<0) set.push(i); }
-    let i=WEAPONS.length-1; while(set.length<3){ if(set.indexOf(i)<0) set.push(i); i--; }
+    let i=WEAPONS.length-1; while(set.length<3 && i>=0){ if(set.indexOf(i)<0 && !WEAPONS[i].admin && WEAPONS[i].rarity!=='secret') set.push(i); i--; }
     return set;
   }
   function openDraft(){
@@ -963,8 +981,8 @@
   }
   function spawnBoss(){
     const n=wave/5;                        // 1st boss, 2nd boss, ... grows tougher each time
-    const hp=55+n*46;                       // more health over time (a touch lighter than before)
-    const armor=Math.min(3,Math.floor(n/2));// ...and armor that soaks some damage each hit
+    const hp=44+n*37;                       // Jan 2027: about 20% less health                       // more health over time (a touch lighter than before)
+    const armor=Math.min(2,Math.floor(n/3));   // Jan 2027: less armor, and it comes later// ...and armor that soaks some damage each hit
     boss={ x:W/2, y:-70, targetY:150, r:Math.min(74,50+n*3), hp, maxHp:hp, armor, phase:0, fireT:1900, n, spin:0 };
   }
   // the Duck King unlocks one more attack type with each boss (every 5 waves)
@@ -1011,30 +1029,46 @@
   });
   addEventListener('keyup',e=>{ keys[e.code]=false; });
 
+  let partCds=null, partCdsFor=null;   // guns with several parts (Boss Killer, Omega Rift): each part has its own cooldown
   function shoot(){
-    if(state!==STATE.PLAY || shotCooldown>0) return;
-    const w=weapon;
+    if(state!==STATE.PLAY) return;
+    const w=weapon, rapid=(buffs.rapidT>0?0.5:1);
+    if(w.parts){
+      if(partCdsFor!==w){ partCds=w.parts.map(()=>0); partCdsFor=w; }
+      let fired=false;
+      w.parts.forEach((p,i)=>{ if(partCds[i]>0) return; fireSpec(p,'part'+i); partCds[i]=p.cooldown*rapid; fired=true; });
+      if(fired) sfxShootFor(w);
+      return;
+    }
+    if(shotCooldown>0) return;
+    fireSpec(w,'main');
+    shotCooldown=w.cooldown*rapid;
+    sfxShootFor(w);
+  }
+  function fireSpec(w,key){
     // laser weapons fire a sustained beam that tracks you instead of bullets
     if(w.beam){
-      const bt=w.beamTime||180;
-      if(beams.length){ const bm=beams[0]; bm.life=bt; bm.power=w.power; bm.width=w.beamW||9; bm.color=w.color; }
-      else beams.push({x:player.x, life:bt, width:w.beamW||9, power:w.power, color:w.color, tick:0});
-      shotCooldown=w.cooldown*(buffs.rapidT>0?0.5:1);
-      sfxShootFor(w);
+      const bt=w.beamTime||180, bm=beams.find(b=>b.key===key);
+      if(bm){ bm.life=bt; bm.power=w.power; bm.width=w.beamW||9; bm.color=w.color; }
+      else beams.push({key, x:player.x, life:bt, width:w.beamW||9, power:w.power, color:w.color, tick:0});
       return;
     }
     // spread only where the gun defines a fan (shotgun, twin-stream, etc.); the rest shoot straight
-    const n=w.shots+(buffs.multiT>0?buffs.multiAdd:0), up=-Math.PI/2;
-    let fan=w.fan||0; if(buffs.multiT>0 && fan===0) fan=0.3;   // Twin-Fire ability adds a spread
+    const n=w.shots+(buffs.multiT>0?buffs.multiAdd:0), up=-Math.PI/2+(w.aim||0);
+    let fan=w.fan||0; if(buffs.multiT>0 && fan===0 && !w.sideKick) fan=0.3;   // Twin-Fire ability adds a spread
+    const mid=(n-1)/2;
     for(let i=0;i<n;i++){
       let ang=up;
       if(fan>0) ang = up + (n>1 ? (i/(n-1)-0.5) : (Math.random()-0.5))*fan;
-      bullets.push({x:player.x, y:player.y-player.r-6, vx:Math.cos(ang)*w.speed, vy:Math.sin(ang)*w.speed,
-                    power:w.power, r:w.bulletR, color:w.color, shape:w.shape,
-                    pierce:w.pierce||0, splash:w.splash||0, bounce:w.bounce||0, homing:w.homing||false, wavy:w.wavy||false, hitSet:[]});
+      const b={x:player.x+(w.offX||0), y:player.y-player.r-6, vx:Math.cos(ang)*w.speed, vy:Math.sin(ang)*w.speed,
+               power:w.power, r:w.bulletR, color:w.color, shape:w.shape,
+               pierce:w.pierce||0, splash:w.splash||0, bounce:w.bounce||0, homing:w.homing||false, wavy:w.wavy||false, burn:w.burn||false, hitSet:[]};
+      if(w.sideKick && i!==mid){        // Flame Trident: the side shots fan out first, then turn and fly straight ahead
+        const side=i<mid?-1:1, reach=Math.ceil(Math.abs(i-mid));
+        b.vx=side*3.4*reach; b.vy=-w.speed*0.8; b.turnT=11; b.fwd=w.speed;
+      }
+      bullets.push(b);
     }
-    shotCooldown=w.cooldown*(buffs.rapidT>0?0.5:1);
-    sfxShootFor(w);
   }
   let handToast=0;                 // ms left to show the "which gun in which hand" banner
   function switchHand(){            // Q toggles between the two hands (only one fires at a time)
@@ -1068,6 +1102,10 @@
       ducks=ducks.filter(d=>!d.dead);
     }
     else if(a.kind==='beam'){ buffs.beamT=a.dur; buffs.beamDmg=a.dmg; }
+    else if(a.kind==='starweave'){   // Starweaver: time stops, a star-map opens, every duck is threaded into a constellation, then stars fall
+      buffs.slowT=2600; buffs.slowMul=0; buffs.weaveT=2600; buffs.weaveDmg=a.dmg; buffs.weaveBoss=a.bossDmg; buffs.weaveDone=false;
+      fx.push({type:'rune',x:player.x,y:player.y,t:0,max:2600,color:a.color});
+    }
     else if(a.kind==='speed'){ buffs.speedT=a.dur; buffs.speedMul=a.mul; }
     else if(a.kind==='shield'){ buffs.shieldT=a.dur; }
     else if(a.kind==='multishot'){ buffs.multiT=a.dur; buffs.multiAdd=a.add; }
@@ -1280,6 +1318,7 @@
     return '<img class="weap-ic" width="46" height="26" src="'+_iconCanvas.toDataURL()+'">';
   }
   function effectText(w){          // short description of what makes a weapon special
+    if(w.desc) return w.desc;
     const t=[];
     if(w.homing) t.push('🎯 homing');
     if(w.beam) t.push('laser beam');
@@ -1290,10 +1329,10 @@
     t.push('pwr '+w.power);
     return t.join(' · ');
   }
-  const TIERS=['common','uncommon','rare','epic','legendary','mythic'];
+  const TIERS=['common','uncommon','rare','epic','legendary','mythic','secret'];
   const ADV=0.34;                   // base chance to climb to the next tier at each stage
   // the step PAST legendary (into mythic) is far rarer, pinning mythic at ~0.1% overall
-  function advChance(s){ return s>=4 ? 0.0374 : ADV; }   // ~0.05% to climb into mythic
+  function advChance(s){ return s>=5 ? 0.02 : s>=4 ? 0.0374 : ADV; }   // mythic → secret is 2%, so secret lands ~0.001%   // ~0.05% to climb into mythic
   // weapons can climb all the way to mythic; abilities top out at legendary (no mythic abilities)
   function maxTier(mode){ return TIERS.length-1; }   // both weapons and abilities can reach mythic
   function poolFor(mode,tier){ const src=mode==='ability'?ABILITIES:WEAPONS, arr=[]; src.forEach((w,idx)=>{ if(w.rarity===tier && !w.admin) arr.push(idx); }); return arr; }   // never pull the admin gun
@@ -1434,7 +1473,7 @@
     document.getElementById('apReset').addEventListener('click',stop(()=>{ gameSpeed=1; updateAdminUI(); }));
     document.getElementById('apWaveGo').addEventListener('click',stop(()=>{ gotoWave(+document.getElementById('apWaveN').value||1); }));
     document.getElementById('apGod').addEventListener('click',stop(()=>{ godMode=!godMode; updateAdminUI(); }));
-    document.getElementById('apGun').addEventListener('click',stop(()=>{ const idx=WEAPONS.length-1; startR=idx; weaponR=WEAPONS[idx]; if(activeHand!=='L'){ activeHand='R'; weapon=weaponR; } persist(); }));
+    document.getElementById('apGun').addEventListener('click',stop(()=>{ const idx=WEAPONS.findIndex(w=>w.admin); startR=idx; weaponR=WEAPONS[idx]; if(activeHand!=='L'){ activeHand='R'; weapon=weaponR; } persist(); }));
     document.getElementById('apWheel').addEventListener('click',stop(openWheel));
     document.getElementById('apMoney').addEventListener('click',stop(()=>{ coins=999999999; trophies=999999999; persist(); if(menuCoins)menuCoins.textContent=coins; if(shopCoins)shopCoins.textContent=coins; }));
     updateAdminUI();
@@ -1528,7 +1567,15 @@
     score+=200*(wave/5); coins+=25; persist(); sfxBossDown();   // every boss pays out 25 coins
     boss=null; enemyShots=[]; enemyBeams=[];
   }
-  function bossDmg(p){ return Math.max(1, p-(boss.armor||0)); }   // armor soaks damage (always at least 1)
+  function bossDmg(p){ return Math.max(1, p-(boss.armor||0)); }
+  function setBurn(t){ t.burn={ticks:3+Math.floor(Math.random()*4), t:450}; }   // burning: 1 damage every 0.45s, 3 to 6 times
+  function tickBurns(dt){
+    for(const d of ducks){ if(!d.burn||d.dead) continue;
+      d.burn.t-=dt; if(Math.random()<0.25) fx.push({type:'spark',x:d.x+(Math.random()-0.5)*d.r,y:d.y-d.r*0.3,vx:(Math.random()-0.5)*0.6,vy:-1.2,t:0,max:320,color:Math.random()<0.5?'#ff7b3a':'#ffd23f'});
+      if(d.burn.t<=0){ d.burn.t=450; d.burn.ticks--; const sh=d.shield; d.shield=0; damageDuck(d,1,d.x,d.y); d.shield=sh; if(d.burn.ticks<=0) d.burn=null; } }
+    if(boss && boss.burn){ boss.burn.t-=dt; if(Math.random()<0.3) fx.push({type:'spark',x:boss.x+(Math.random()-0.5)*boss.r,y:boss.y,vx:(Math.random()-0.5)*0.8,vy:-1.4,t:0,max:360,color:'#ff7b3a'});
+      if(boss.burn.t<=0){ boss.burn.t=450; boss.burn.ticks--; boss.hp-=1; if(boss.burn.ticks<=0) boss.burn=null; if(boss.hp<=0) killBoss(); } }
+  }   // armor soaks damage (always at least 1)
   function explode(x,y,radius,power,source){
     splashes.push({x,y,r:radius*0.35,max:radius,color:'#ffd27f'}); sfxExplode();
     for(const d of ducks){ if(d===source||d.dead||d.submerged) continue;
@@ -1543,6 +1590,7 @@
     elapsed+=dt;
     scrollY+=1.1;                 // keep climbing (never reset) so scenery never jumps
     if(shotCooldown>0) shotCooldown--;
+    if(partCds) for(let i=0;i<partCds.length;i++) if(partCds[i]>0) partCds[i]--;
 
     // movement
     let mx=0,my=0;
@@ -1571,6 +1619,18 @@
       if(boss && Math.abs(boss.x-player.x)<bw+boss.r && boss.y<player.y){ boss.hp-=(buffs.beamDmg||4); if(boss.hp<=0) killBoss(); }
       ducks=ducks.filter(d=>!d.dead);
     } }
+    if(buffs.weaveT>0 && !buffs.weaveDone){
+      if(buffs.weaveT<2000 && !buffs.weaveThreads){ buffs.weaveThreads=true;   // threads of light reach out to every duck
+        for(const d of ducks){ if(!d.dead&&!d.submerged) fx.push({type:'thread',x:player.x,y:player.y,tx:d.x,ty:d.y,t:0,max:1400,color:'#19f7ff'}); }
+        if(boss) fx.push({type:'thread',x:player.x,y:player.y,tx:boss.x,ty:boss.y,t:0,max:1400,color:'#ffd23f'});
+      }
+      if(buffs.weaveT<1100){ buffs.weaveDone=true; buffs.weaveThreads=false;   // the stars fall
+        fx.push({type:'flash',t:0,max:420,color:'#19f7ff'});
+        for(const d of ducks){ if(d.dead||d.submerged) continue; fx.push({type:'starfall',x:d.x,y:d.y,t:0,max:900,color:'#fff6b0'}); damageDuck(d,buffs.weaveDmg||12,d.x,d.y); }
+        if(boss){ fx.push({type:'starfall',x:boss.x,y:boss.y,t:0,max:900,color:'#ffd23f'}); boss.hp-=buffs.weaveBoss||30; if(boss.hp<=0) killBoss(); }
+        ducks=ducks.filter(d=>!d.dead);
+      }
+    }
     if(buffs.petT>0){ if(!pet) pet={x:player.x-48,y:player.y+4,phase:0,cd:20}; } else pet=null;
     for(const e of fx){ e.t+=dt; if(e.vx!==undefined){ e.x+=e.vx; e.y+=e.vy; e.vy+=0.05; e.vx*=0.98; } }
     fx=fx.filter(e=>e.t<e.max);
@@ -1604,6 +1664,7 @@
         const fx=Math.cos(b.wang), fy=Math.sin(b.wang), sway=Math.cos(b.wphase)*3.4;
         b.vx=fx*b.wspd - fy*sway; b.vy=fy*b.wspd + fx*sway;   // forward + perpendicular weave
       }
+      if(b.turnT>0){ b.turnT--; if(b.turnT===0){ b.vx=0; b.vy=-b.fwd; } }
       b.x+=b.vx; b.y+=b.vy;
       if(b.bounce>0){
         const br=b.r||4;
@@ -1626,7 +1687,7 @@
       }
     }
     // Sans-style laser BLASTERS (unkillable): boss fights from wave 10, and normal waves from wave 30
-    const blasterActive = waveIntro<=0 && ((bossWave && boss && wave>=10) || (!bossWave && wave>=30 && waveTimer<WAVE_TIME));
+    const blasterActive = waveIntro<=0 && bossWave && boss && wave>=10;   // Jan 2027: laser blasters only show up in boss fights
     if(blasterActive){
       blasterT+=dt;
       if(blasterT>=nextBlaster){ blasterT=0; nextBlaster=bossWave?(3200+Math.random()*2400):(5000+Math.random()*4000); spawnBlaster(); }
@@ -1755,6 +1816,8 @@
     bombs=bombs.filter(bm=>!bm.dead);
     ducks=ducks.filter(d=>!d.dead);
 
+    tickBurns(dt); ducks=ducks.filter(d=>!d.dead);
+
     // bullets hit ducks and boss — with piercing and splash
     for(const b of bullets){
       if(b.dead) continue;
@@ -1764,6 +1827,7 @@
         if(Math.hypot(b.x-d.x,b.y-d.y)<d.r+(b.r||4)){
           b.hitSet.push(d);
           damageDuck(d,b.power,b.x,b.y);
+          if(b.burn && !d.dead) setBurn(d);
           if(b.splash>0) explode(b.x,b.y,b.splash,b.power,d);
           if(b.pierce>0) b.pierce--; else { b.dead=true; break; }
         }
@@ -1772,6 +1836,7 @@
       if(boss && b.hitSet.indexOf(boss)<0 && Math.hypot(b.x-boss.x,b.y-boss.y)<boss.r+(b.r||4)){
         b.hitSet.push(boss);
         boss.hp-=bossDmg(b.power); splashes.push({x:b.x,y:b.y,r:7,max:26,color:'#ffd23f'});
+        if(b.burn) setBurn(boss);
         if(b.splash>0) explode(b.x,b.y,b.splash,b.power,boss);
         if(boss.hp<=0){ killBoss(); }
         if(b.pierce>0) b.pierce--; else b.dead=true;
@@ -2470,6 +2535,36 @@
         ctx.beginPath();ctx.moveTo(e.x,e.y*0.45);ctx.lineTo(e.x+14,e.y*0.45+12);ctx.moveTo(e.x,e.y*0.7);ctx.lineTo(e.x-13,e.y*0.7+9);ctx.stroke();
         ctx.shadowBlur=0;
         ctx.globalAlpha=al*0.8;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(e.x,e.y,4*al,0,Math.PI*2);ctx.fill();
+      }
+      else if(e.type==='rune'){        // Starweaver: a turning star-map circle with glyphs, grows out from the dino
+        const grow=Math.min(1,p/0.25), fade=p>0.85?(1-p)/0.15:1, R=18+grow*150, spin=e.t*0.0012;
+        ctx.save();ctx.translate(e.x,e.y);ctx.globalAlpha=0.35*fade;ctx.fillStyle='rgba(4,10,30,1)';
+        ctx.beginPath();ctx.arc(0,0,R*1.08,0,Math.PI*2);ctx.fill();
+        ctx.shadowColor=e.color;ctx.shadowBlur=18;ctx.strokeStyle=e.color;ctx.lineWidth=2.5;ctx.globalAlpha=0.95*fade;
+        ctx.beginPath();ctx.arc(0,0,R,0,Math.PI*2);ctx.stroke();
+        ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(0,0,R*0.78,0,Math.PI*2);ctx.stroke();
+        ctx.rotate(spin);ctx.strokeStyle='#ffd23f';ctx.lineWidth=1.6;   // seven-point star laced inside
+        ctx.beginPath();for(let k=0;k<=7;k++){ const a=k*(Math.PI*2/7)*3; const px=Math.cos(a)*R*0.74, py=Math.sin(a)*R*0.74; k?ctx.lineTo(px,py):ctx.moveTo(px,py);} ctx.stroke();
+        ctx.rotate(-spin*2.2);ctx.fillStyle=e.color;   // glyph ticks orbiting the other way
+        for(let k=0;k<14;k++){ const a=k*(Math.PI*2/14); ctx.save();ctx.rotate(a);ctx.translate(R*0.89,0);ctx.rotate(Math.PI/4);
+          ctx.fillRect(-3,-3,6,6);ctx.restore(); }
+        ctx.shadowBlur=0;ctx.restore();
+        for(let k=0;k<2;k++){ if(Math.random()<0.5*fade){ const a=Math.random()*6.28, rr=Math.random()*R;   // twinkling stars inside the circle
+          ctx.globalAlpha=fade;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(e.x+Math.cos(a)*rr,e.y+Math.sin(a)*rr,1.6,0,Math.PI*2);ctx.fill(); } }
+      }
+      else if(e.type==='thread'){      // a thread of light that draws itself from the dino to a duck
+        const f=Math.min(1,p/0.35), ex=e.x+(e.tx-e.x)*f, ey=e.y+(e.ty-e.y)*f;
+        ctx.shadowColor=e.color;ctx.shadowBlur=12;ctx.strokeStyle=e.color;ctx.globalAlpha=al*0.9;ctx.lineWidth=2;
+        ctx.setLineDash([6,5]);ctx.lineDashOffset=-e.t*0.05;ctx.beginPath();ctx.moveTo(e.x,e.y);ctx.lineTo(ex,ey);ctx.stroke();ctx.setLineDash([]);
+        ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(ex,ey,3+2*Math.sin(e.t*0.02),0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
+      }
+      else if(e.type==='starfall'){    // a star drops from the sky onto the duck and bursts into points of light
+        const drop=Math.min(1,p/0.4), sy=-30+(e.y+30)*drop*drop;
+        ctx.save();ctx.shadowColor=e.color;ctx.shadowBlur=16;
+        if(drop<1){ ctx.globalAlpha=0.5;ctx.strokeStyle=e.color;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(e.x,sy-60);ctx.lineTo(e.x,sy);ctx.stroke(); }
+        const sz=drop<1?9:9+(p-0.4)*40; ctx.globalAlpha=drop<1?1:al*1.4;ctx.fillStyle=e.color;ctx.translate(e.x,drop<1?sy:e.y);ctx.rotate(e.t*0.006);
+        ctx.beginPath();for(let k=0;k<10;k++){ const a=k*Math.PI/5, rr=k%2?sz*0.42:sz; k?ctx.lineTo(Math.cos(a)*rr,Math.sin(a)*rr):ctx.moveTo(Math.cos(a)*rr,Math.sin(a)*rr);} ctx.closePath();ctx.fill();
+        ctx.restore();
       }
       else if(e.type==='spark'){
         ctx.shadowColor=e.color;ctx.shadowBlur=10;ctx.globalAlpha=al;ctx.fillStyle=e.color;
