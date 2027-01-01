@@ -273,15 +273,6 @@
   body.touch .tp-btn.down, body.touch .tp-stick.active{opacity:.9}
   body.touch .tp-fire{width:84px;height:84px}
   body.touch.menu-open #touchPad{display:none}
-  /* held upright: a small hint to turn the phone */
-  #turnHint{display:none}
-  @media (orientation:portrait){
-    body.touch:not(.menu-open):not(.hint-off) #turnHint{display:flex}
-  }
-  #turnHint{position:fixed;left:50%;top:max(54px,calc(env(safe-area-inset-top,0px) + 44px));transform:translateX(-50%);z-index:45;
-    align-items:center;gap:8px;padding:7px 8px 7px 12px;border-radius:999px;background:rgba(6,20,28,.85);border:1px solid var(--panel-line);
-    font-family:var(--font-ui);font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap}
-  #turnHint button{font:inherit;color:var(--ink);background:rgba(191,234,242,.12);border:none;border-radius:50%;width:26px;height:26px;padding:0;cursor:pointer}
   @media (orientation:landscape) and (max-height:620px){
     body.touch{justify-content:center}
     body.touch .stage{--chrome:16px}
@@ -450,7 +441,6 @@
     <button class="tp-btn tp-fire" data-code="Space" data-key=" " aria-label="Fire">FIRE</button>
   </div>
 </div>
-<div id="turnHint" role="status">📱 Turn your phone sideways for a bigger game <button type="button" id="turnHintX" aria-label="Hide this tip">✕</button></div>
 
 <div class="foot">
   <span class="legend"><span class="dot" style="background:#ffd23f"></span>Shoot the rubber ducks before they drift past you — each miss costs a heart.</span>
@@ -2888,7 +2878,6 @@
   const menus=['menuScreen','shopScreen','overScreen','draftScreen','abilityScreen','upgradeScreen','wheelScreen','rouletteScreen'].map(id=>document.getElementById(id)).filter(Boolean);
   function checkMenus(){ const open=menus.some(m=>!m.hidden && getComputedStyle(m).display!=='none'); if(open && !body.classList.contains('menu-open')) releaseAll(); body.classList.toggle('menu-open',open); }
   setInterval(checkMenus,200); setTimeout(checkMenus,0);
-  const hx=document.getElementById('turnHintX'); if(hx) hx.addEventListener('click',()=>body.classList.add('hint-off'));
   addEventListener('touchstart',enableTouch,{once:true,passive:true});
 
   function press(code,key){ dispatchEvent(new KeyboardEvent('keydown',{code,key,bubbles:true,cancelable:true})); }
