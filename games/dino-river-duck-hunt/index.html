@@ -55,8 +55,7 @@
   .intro{display:flex;flex-direction:column;align-items:center;gap:12px;margin:4px 0 2px}
   .overlay .intro p{max-width:30ch;color:#fff;font-family:var(--font-display);font-size:clamp(14px,3.9vw,17px);letter-spacing:.9px;line-height:1.45;
     text-shadow:-1.5px -1.5px 0 #10394a,1.5px -1.5px 0 #10394a,-1.5px 1.5px 0 #10394a,1.5px 1.5px 0 #10394a,0 3px 6px rgba(0,0,0,.35)}
-  .overlay .intro p.intro-warn{color:#ffe27a;font-size:clamp(13px,3.5vw,15px);display:inline-flex;align-items:center;gap:8px;max-width:34ch}
-  .intro .dot{flex:none}
+  .overlay .intro p.intro-warn{color:#ffe27a;font-size:clamp(13px,3.5vw,15px);max-width:34ch}
   kbd{
     font-family:var(--font-ui);font-size:12px;background:#0d3444;color:var(--ink);
     border:1px solid var(--panel-line);border-bottom-width:3px;border-radius:7px;
@@ -330,7 +329,7 @@
       <h2 style="color:var(--dino)"><span class="dino-tap" id="dinoTapTitle">DINO</span> RIVER<br>DUCK HUNT</h2>
       <div class="intro">
         <p>Ride your mosasaurus down the river and blast the rubber ducks. Survive long waves, earn coins, and open the shop to unlock new weapons.</p>
-        <p class="intro-warn"><span class="dot" style="background:#ffd23f"></span>Shoot the ducks before they drift past you. Each miss costs a heart!</p>
+        <p class="intro-warn">Shoot the ducks before they drift past you. Each miss costs a heart!</p>
       </div>
       <div class="coinbar"><svg width="16" height="16" viewBox="0 0 16 16" style="vertical-align:-2px"><circle cx="8" cy="8" r="7" fill="#ffd23f" stroke="#b8860b" stroke-width="1.5"/><circle cx="8" cy="8" r="4" fill="none" stroke="#b8860b" stroke-width="1.2"/></svg> <span id="menuCoins">0</span> coins</div>
       <div class="menu-btns">
