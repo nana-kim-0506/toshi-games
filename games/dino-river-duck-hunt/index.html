@@ -2873,7 +2873,7 @@
     const ap=document.getElementById('adminPanel');        // start the admin box folded so it doesn't cover the small screen
     if(ap && !ap.classList.contains('min')){ ap.classList.add('min'); const m=document.getElementById('apMin'); if(m) m.textContent='▸'; }
   }
-  if((window.matchMedia && matchMedia('(pointer:coarse)').matches) || /[?&]touch=1/.test(location.search)) enableTouch();
+  if((window.matchMedia && matchMedia('(pointer:coarse)').matches) || navigator.maxTouchPoints>0 && !(window.matchMedia && matchMedia('(pointer:fine)').matches) || /[?&]touch=1/.test(location.search)) enableTouch();
   // hide the on-screen controls while a menu is open, so they never cover its buttons
   const menus=['menuScreen','shopScreen','overScreen','draftScreen','abilityScreen','upgradeScreen','wheelScreen','rouletteScreen'].map(id=>document.getElementById(id)).filter(Boolean);
   function checkMenus(){ const open=menus.some(m=>!m.hidden && getComputedStyle(m).display!=='none'); if(open && !body.classList.contains('menu-open')) releaseAll(); body.classList.toggle('menu-open',open); }
