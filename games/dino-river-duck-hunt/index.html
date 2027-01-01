@@ -131,6 +131,7 @@
   .pr-name{font-family:var(--font-ui);font-size:11px;text-align:center;line-height:1.05}
   .pr-new{font-size:10px;font-family:var(--font-ui);font-weight:700}
   .pr-dup{font-size:10px;color:var(--ink-dim)}
+  .coin-ic{width:1em;height:1em;vertical-align:-0.14em;margin-left:3px;display:inline-block}
   .equip-label{font-family:var(--font-ui);font-size:13px;color:var(--ink-dim)}
   #shopScreen{justify-content:flex-start;overflow-y:auto;gap:12px;padding-top:20px;padding-bottom:20px}
   #shopScreen .shop-list{max-height:none}
@@ -346,9 +347,9 @@
     <div class="coinbar"><svg width="16" height="16" viewBox="0 0 16 16" style="vertical-align:-2px"><circle cx="8" cy="8" r="7" fill="#ffd23f" stroke="#b8860b" stroke-width="1.5"/><circle cx="8" cy="8" r="4" fill="none" stroke="#b8860b" stroke-width="1.2"/></svg> <span id="shopCoins">0</span> coins</div>
     <div class="odds" id="oddsBox"></div>
     <div class="menu-btns">
-      <button class="btn" id="pull1Btn">Open ×1 · 50🪙</button>
-      <button class="btn btn-ghost" id="pull10Btn">Open ×10 · 500🪙</button>
-      <button class="btn btn-ghost" id="pull50Btn">Open ×50 · 2500🪙</button>
+      <button class="btn" id="pull1Btn">Open ×1 · 50<svg class="coin-ic" viewBox="0 0 16 16" aria-label="coins"><circle cx="8" cy="8" r="7" fill="#ffd23f" stroke="#b8860b" stroke-width="1.5"/><circle cx="8" cy="8" r="4" fill="none" stroke="#b8860b" stroke-width="1.2"/></svg></button>
+      <button class="btn btn-ghost" id="pull10Btn">Open ×10 · 500<svg class="coin-ic" viewBox="0 0 16 16" aria-label="coins"><circle cx="8" cy="8" r="7" fill="#ffd23f" stroke="#b8860b" stroke-width="1.5"/><circle cx="8" cy="8" r="4" fill="none" stroke="#b8860b" stroke-width="1.2"/></svg></button>
+      <button class="btn btn-ghost" id="pull50Btn">Open ×50 · 2500<svg class="coin-ic" viewBox="0 0 16 16" aria-label="coins"><circle cx="8" cy="8" r="7" fill="#ffd23f" stroke="#b8860b" stroke-width="1.5"/><circle cx="8" cy="8" r="4" fill="none" stroke="#b8860b" stroke-width="1.2"/></svg></button>
     </div>
     <div id="pullResults" class="pull-results"></div>
     <div class="equip-label">Your weapons — set one to your Right hand and one to your Left (swap with Q in-game)</div>
@@ -362,8 +363,8 @@
     <p>Pull to unlock abilities, then equip one — press <b>X</b> in-game to cast it.</p>
     <div class="odds" id="abilOddsBox"></div>
     <div class="menu-btns">
-      <button class="btn" id="abilPull1">Open ×1 · 50🪙</button>
-      <button class="btn btn-ghost" id="abilPull10">Open ×10 · 500🪙</button>
+      <button class="btn" id="abilPull1">Open ×1 · 50<svg class="coin-ic" viewBox="0 0 16 16" aria-label="coins"><circle cx="8" cy="8" r="7" fill="#ffd23f" stroke="#b8860b" stroke-width="1.5"/><circle cx="8" cy="8" r="4" fill="none" stroke="#b8860b" stroke-width="1.2"/></svg></button>
+      <button class="btn btn-ghost" id="abilPull10">Open ×10 · 500<svg class="coin-ic" viewBox="0 0 16 16" aria-label="coins"><circle cx="8" cy="8" r="7" fill="#ffd23f" stroke="#b8860b" stroke-width="1.5"/><circle cx="8" cy="8" r="4" fill="none" stroke="#b8860b" stroke-width="1.2"/></svg></button>
     </div>
     <div id="abilPullResults" class="pull-results"></div>
     <div class="equip-label">Equipped: <span id="abilEquipped">—</span></div>
@@ -496,6 +497,7 @@
   const menuCoins=document.getElementById('menuCoins');
   const shopCoins=document.getElementById('shopCoins');
   const oddsBox=document.getElementById('oddsBox');
+  const COIN_SVG='<svg class="coin-ic" viewBox="0 0 16 16" aria-label="coins"><circle cx="8" cy="8" r="7" fill="#ffd23f" stroke="#b8860b" stroke-width="1.5"/><circle cx="8" cy="8" r="4" fill="none" stroke="#b8860b" stroke-width="1.2"/></svg>';   // the same gold coin used for the coin count
   const pull1Btn=document.getElementById('pull1Btn');
   const pull10Btn=document.getElementById('pull10Btn');
   const pull50Btn=document.getElementById('pull50Btn');
@@ -1237,7 +1239,7 @@
         const a=ABILITIES[r.idx], col=RARITY[a.rarity].color;
         return '<div class="pr-card" style="border-color:'+col+'">'+abilIcon(a)+
           '<div class="pr-name" style="color:'+col+'">'+a.name+'</div>'+
-          (r.dup?'<div class="pr-dup">dup +10🪙</div>':'<div class="pr-new" style="color:'+col+'">'+RARITY[a.rarity].label+'!</div>')+'</div>';
+          (r.dup?'<div class="pr-dup">dup +10'+COIN_SVG+'</div>':'<div class="pr-new" style="color:'+col+'">'+RARITY[a.rarity].label+'!</div>')+'</div>';
       }).join('');
     }
     abilityList.innerHTML='';
@@ -1447,7 +1449,7 @@
     roulResult.style.setProperty('--wc',col);
     roulResult.innerHTML='<div class="rr-row">'+starSVG(r.tier,30)+icon+'</div>'+
       '<div class="rr-name" style="color:'+col+'">'+item.name+'</div>'+
-      '<div class="rr-tag" style="color:'+col+'">'+RARITY[r.tier].label+(r.dup?' · dup +10🪙':' · NEW!')+'</div>';
+      '<div class="rr-tag" style="color:'+col+'">'+RARITY[r.tier].label+(r.dup?' · dup +10'+COIN_SVG+'':' · NEW!')+'</div>';
     roulResult.classList.add('drop','win-glow');   // prize falls in from the sky
     sfxReveal(r.tier);                             // win sound (special fanfare for epic/legendary/mythic)
     roulIdx++;
@@ -1522,7 +1524,7 @@
         const w=WEAPONS[r.idx], col=RARITY[w.rarity].color;
         return '<div class="pr-card" style="border-color:'+col+'">'+weaponIconSVG(w)+
           '<div class="pr-name" style="color:'+col+'">'+w.name+'</div>'+
-          (r.dup?'<div class="pr-dup">dup +10🪙</div>':'<div class="pr-new" style="color:'+col+'">'+RARITY[w.rarity].label+'!</div>')+'</div>';
+          (r.dup?'<div class="pr-dup">dup +10'+COIN_SVG+'</div>':'<div class="pr-new" style="color:'+col+'">'+RARITY[w.rarity].label+'!</div>')+'</div>';
       }).join('');
     }
     shopList.innerHTML='';
