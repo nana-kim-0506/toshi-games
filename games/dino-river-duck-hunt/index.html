@@ -189,6 +189,8 @@
   /* admin panel */
   #adminPanel{position:absolute;top:8px;left:8px;z-index:50;background:rgba(6,20,28,.82);border:1px solid #2a6378;border-radius:10px;padding:7px 8px;font-family:var(--font-ui);font-size:11px;color:var(--ink);display:flex;flex-direction:column;gap:6px;width:146px;box-shadow:0 6px 18px rgba(0,0,0,.45)}
   #adminPanel.min{width:auto}
+  #adminPanel:not(.unlocked){display:none!important}   /* admin stays hidden until the secret code or taps */
+  .dino-tap{cursor:default;-webkit-tap-highlight-color:transparent}
   #adminPanel.min .ap-body{display:none}
   .ap-head{font-weight:700;color:var(--accent);letter-spacing:.5px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;user-select:none}
   .ap-body{display:flex;flex-direction:column;gap:6px}
@@ -287,7 +289,7 @@
 <a class="home-link" href="../../">← All games</a>
 
 <header>
-  <h1>🦖 Dino River Duck Hunt</h1>
+  <h1><span class="dino-tap" id="dinoTapHead">🦖</span> Dino River Duck Hunt</h1>
   <div class="sub">Pilot your dino downstream and blast the rubber ducks. <b>SPACE</b> fires · <b>1</b>/<b>2</b> swap hands.</div>
 </header>
 
@@ -317,7 +319,7 @@
       <span>SHOP</span>
     </button>
     <div class="menu-inner">
-      <h2 style="color:var(--dino)">DINO RIVER<br>DUCK HUNT</h2>
+      <h2 style="color:var(--dino)"><span class="dino-tap" id="dinoTapTitle">DINO</span> RIVER<br>DUCK HUNT</h2>
       <p>Ride your mosasaurus down the river and blast the rubber ducks. Survive long waves, earn coins, and open the shop to unlock new weapons.</p>
       <div class="coinbar"><svg width="16" height="16" viewBox="0 0 16 16" style="vertical-align:-2px"><circle cx="8" cy="8" r="7" fill="#ffd23f" stroke="#b8860b" stroke-width="1.5"/><circle cx="8" cy="8" r="4" fill="none" stroke="#b8860b" stroke-width="1.2"/></svg> <span id="menuCoins">0</span> coins</div>
       <div class="menu-btns">
@@ -1021,11 +1023,11 @@
     keys[e.code]=true;
     if(e.code==='Space') shoot();
     if(e.code==='KeyX') useAbility();   // cast the equipped ability
-    // 🔓 ADMIN: ` toggles the hidden admin panel; [ slower, ] faster, \ reset
-    if(e.code==='Backquote'){ const ap=document.getElementById('adminPanel'); if(ap) ap.style.display=(ap.style.display==='none'?'flex':'none'); return; }
-    if(e.code==='BracketLeft'){ bumpSpeed(-1); return; }
-    if(e.code==='BracketRight'){ bumpSpeed(1); return; }
-    if(e.code==='Backslash'){ gameSpeed=1; updateAdminUI(); return; }
+    // 🔓 ADMIN (only once unlocked): [ slower, ] faster, \ reset
+    if(!adminUnlocked){}
+    else if(e.code==='BracketLeft'){ bumpSpeed(-1); return; }
+    else if(e.code==='BracketRight'){ bumpSpeed(1); return; }
+    else if(e.code==='Backslash'){ gameSpeed=1; updateAdminUI(); return; }
   });
   addEventListener('keyup',e=>{ keys[e.code]=false; });
 
@@ -1452,6 +1454,30 @@
     else renderShop(roulQueue);                            // summary grid of everything won
   }
   // ---- 🔓 admin panel ----
+  // 🔒 Admin is hidden from normal players. It opens only with a secret code typed on the title screen,
+  // or 5 quick taps on the dino in the title. Only a scrambled form of the code is kept here.
+  let adminUnlocked=false;
+  const ADMIN_CODE_HASH=4090929162, ADMIN_CODE_LEN=9;
+  function scramble(t){ let h=0x811c9dc5; for(let i=0;i<t.length;i++){ h^=t.charCodeAt(i); h=Math.imul(h,0x01000193)>>>0; } h^=h>>>15; h=Math.imul(h,0x2c1b3c6d)>>>0; h^=h>>>12; return h>>>0; }
+  function onTitle(){ const m=document.getElementById('menuScreen'); return !!m && !m.hidden && getComputedStyle(m).display!=='none'; }
+  function unlockAdmin(){
+    if(adminUnlocked) return; adminUnlocked=true;
+    const ap=document.getElementById('adminPanel'); if(ap) ap.classList.add('unlocked');
+    if(typeof sfxReveal==='function'){ try{ sfxReveal(3); }catch(e){} }
+  }
+  let typed='';
+  addEventListener('keydown',e=>{
+    if(adminUnlocked || !onTitle() || !e.key || e.key.length!==1) return;
+    typed=(typed+e.key.toLowerCase()).slice(-ADMIN_CODE_LEN);
+    if(typed.length===ADMIN_CODE_LEN && scramble(typed)===ADMIN_CODE_HASH){ typed=''; unlockAdmin(); }
+  },true);
+  let taps=[];
+  function dinoTap(e){
+    if(adminUnlocked || !onTitle()) return;
+    const now=performance.now(); taps=taps.filter(t=>now-t<2500); taps.push(now);
+    if(taps.length>=5){ taps=[]; unlockAdmin(); }
+  }
+  ['dinoTapHead','dinoTapTitle'].forEach(id=>{ const el=document.getElementById(id); if(el) el.addEventListener('pointerdown',dinoTap); });
   const SPEEDS=[0.25,0.5,1,2,3,4];
   function bumpSpeed(d){ let i=SPEEDS.indexOf(gameSpeed); if(i<0)i=2; gameSpeed=SPEEDS[Math.max(0,Math.min(SPEEDS.length-1,i+d))]; updateAdminUI(); }
   function updateAdminUI(){
