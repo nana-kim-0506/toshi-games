@@ -10,5 +10,5 @@ A small games site. Each game lives in its own folder under `games/`.
 
 ## Notes
 
-- Everything is self-hosted (fonts and three.js are in `assets/`), so the site makes no requests to other servers and has no tracking.
+- Everything else is self-hosted (fonts and three.js are in `assets/`). The only outside request is Cloudflare Web Analytics, which counts page views without cookies.
 - Dino River Duck Hunt works with a keyboard (WASD/arrows, Space, X, Q, 1/2, P) or, on phones and tablets, with on-screen controls (stick, Fire, Ability, Swap, Pause).
