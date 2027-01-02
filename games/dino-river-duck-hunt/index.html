@@ -3022,7 +3022,8 @@
   document.querySelectorAll('#touchPad .tp-btn').forEach(btn=>{
     const code=btn.dataset.code, key=btn.dataset.key; btn._held=null;
     btn.addEventListener('pointerdown',e=>{
-      e.preventDefault(); if(btn._held!==null) return;
+      e.preventDefault();
+      if(btn._held!==null){ btn._held=e.pointerId; return; }   // already held (a lift was lost): the new touch takes over
       btn._held=e.pointerId; try{ btn.setPointerCapture(e.pointerId); }catch(_){}
       btn.classList.add('down'); press(code,key);
     });
@@ -3057,7 +3058,10 @@
     for(const d in on) setDir(d,false);
   }
   stick.addEventListener('pointerdown',e=>{
-    e.preventDefault(); if(sid!==null) return;
+    e.preventDefault();
+    // a new touch on the stick always takes over. Phones sometimes never send the "finger lifted" event
+    // (a swipe at the screen edge, a notification), and the stick used to stay frozen waiting for it.
+    if(sid!==null && sid!==e.pointerId) end({pointerId:sid});
     sid=e.pointerId; stick.classList.add('active'); try{ stick.setPointerCapture(e.pointerId); }catch(_){}
     move(e);
   });
@@ -3065,6 +3069,18 @@
   stick.addEventListener('pointerup',end);
   stick.addEventListener('pointercancel',end);
   stick.addEventListener('lostpointercapture',end);
+  // backups in case the lift lands somewhere other than the stick
+  addEventListener('pointerup',end,true);
+  addEventListener('pointercancel',end,true);
+  // touch backup: when a finger lifts and no finger is left on the stick (or on a held button), let go of it
+  function onTouchStop(e){
+    const still=[...(e.touches||[])].map(t=>t.target);
+    const over=el=>still.some(t=>t && el.contains(t));
+    if(sid!==null && !over(stick)) end({pointerId:sid});
+    document.querySelectorAll('#touchPad .tp-btn').forEach(b=>{ if(b._held!==null && !over(b)){ b._held=null; b.classList.remove('down'); release(b.dataset.code,b.dataset.key); } });
+  }
+  document.addEventListener('touchend',onTouchStop,true);
+  document.addEventListener('touchcancel',onTouchStop,true);
 
   // let go of everything if the page loses focus (e.g. a call comes in)
   function releaseAll(){ sid=null; stick.classList.remove('active'); knob.style.transform=''; for(const d in on) setDir(d,false);
